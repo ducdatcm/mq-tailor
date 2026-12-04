@@ -21,3 +21,6 @@ Thumbs.db
 
 # Local database backups (made by scripts/backup-db.js)
 backups/
+
+# KPI dashboard: real staff/order data, kept in its own local-only git repo. Never commit here (this repo is public).
+kpi-dashboard/
