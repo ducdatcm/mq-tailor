@@ -220,6 +220,13 @@ export const vi: Copy = {
       ask: 'Anh/chị thích ống quần gọn phẳng hay có gấp lơ vê?',
       more: 'Lơ vê (turn-up) là phần vải gấp lên ở cuối ống quần. Chiều dài ống sẽ được thợ may xác định khi đo.',
     },
+    trousersLining: {
+      name: 'Lót quần',
+      term: 'Trouser lining',
+      difference: 'Quần có may thêm lớp lót bên trong hay không.',
+      ask: 'Anh/chị muốn quần mặc êm, giữ dáng hơn, hay nhẹ và thoáng mát hơn?',
+      more: 'Quần có lót mặc êm hơn vì vải ngoài không cọ trực tiếp vào da, ống quần rủ đẹp và giữ dáng lâu hơn. Quần không lót nhẹ và thoáng hơn, hợp thời tiết nóng. Thợ may sẽ tư vấn thêm theo loại vải.',
+    },
   },
 
   options: {
@@ -372,6 +379,8 @@ export const vi: Copy = {
     'shirtHem.rounded': { label: 'Vạt đuôi tôm', term: 'Curved (shirt-tail) hem', desc: 'Gấu lượn cong, trước và sau dài hơn; hợp mặc bỏ trong quần.' },
     'hem.plain': { label: 'Gấu thường', term: 'Plain hem', desc: 'Ống quần kết thúc phẳng.' },
     'hem.turnUp': { label: 'Gấu lơ vê', term: 'Turn-up', desc: 'Cuối ống gấp lên thành một lớp vải ngoài.' },
+    'trousersLining.yes': { label: 'Có', desc: '' },
+    'trousersLining.no': { label: 'Không', desc: '' },
   },
 
   start: {

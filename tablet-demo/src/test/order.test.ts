@@ -95,14 +95,14 @@ describe('spreadsheet row', () => {
     ]);
     expect(Object.keys(p.rows[0].design)).toHaveLength(11); // the 9 jacket groups and the 2 trims
     expect(p.rows[0].design['Kiểu cài áo']).toBe('Một hàng 2 khuy');
-    expect(Object.keys(p.rows[1].design)).toHaveLength(7); // the 5 trouser groups and the 2 trims
+    expect(Object.keys(p.rows[1].design)).toHaveLength(8); // the 6 trouser groups and the 2 trims
     expect(p.rows[1].design['Gấu quần']).toBe('Gấu thường');
   });
 
   it('only has the groups of the piece', () => {
     const rows = buildPayload(order, snapshot('trousers')).rows;
     expect(rows).toHaveLength(1);
-    expect(Object.keys(rows[0].design)).toHaveLength(7);
+    expect(Object.keys(rows[0].design)).toHaveLength(8);
   });
 });
 

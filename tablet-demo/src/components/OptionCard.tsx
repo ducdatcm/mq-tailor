@@ -54,7 +54,7 @@ export function OptionCard({ option, selected, unavailableReason, onSelect, onZo
         <span className="option-body">
           <span className="option-label">{copy.label}</span>
           {copy.term ? <span className="option-term">{copy.term}</span> : null}
-          <span className="option-desc">{copy.desc}</span>
+          {copy.desc ? <span className="option-desc">{copy.desc}</span> : null}
           {unavailableReason ? <span className="option-reason">{unavailableReason}</span> : null}
         </span>
         {selected ? (

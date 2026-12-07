@@ -273,6 +273,20 @@
               "label": "Gấu lơ vê"
             }
           ]
+        },
+        {
+          "id": "trousersLining",
+          "name": "Lót quần",
+          "options": [
+            {
+              "id": "trousersLining.yes",
+              "label": "Có"
+            },
+            {
+              "id": "trousersLining.no",
+              "label": "Không"
+            }
+          ]
         }
       ]
     },

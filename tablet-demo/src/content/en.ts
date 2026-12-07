@@ -203,6 +203,13 @@ export const en: Copy = {
       ask: 'Do you prefer a clean plain leg or a turn-up?',
       more: 'A turn-up (cuff) is cloth folded up at the bottom of the leg. The leg length is decided by the tailor when measuring.',
     },
+    trousersLining: {
+      name: 'Trouser lining',
+      term: 'Trouser lining',
+      difference: 'Whether the trousers have a lining inside.',
+      ask: 'Would you like trousers that feel smoother and keep their shape, or lighter and cooler ones?',
+      more: 'Lined trousers feel smoother, since the cloth does not rub against the skin, and the legs hang better and keep their shape longer. Unlined trousers are lighter and cooler, made for hot weather. The tailor will advise further for the cloth.',
+    },
   },
 
   options: {
@@ -293,6 +300,8 @@ export const en: Copy = {
     'shirtHem.rounded': { label: 'Curved hem', term: 'Curved (shirt-tail) hem', desc: 'A curved hem, longer front and back; made to be tucked in.' },
     'hem.plain': { label: 'Plain hem', desc: 'The leg ends flat.' },
     'hem.turnUp': { label: 'Turn-up', desc: 'The bottom of the leg is folded up into an outer cuff.' },
+    'trousersLining.yes': { label: 'Yes', desc: '' },
+    'trousersLining.no': { label: 'No', desc: '' },
   },
 
   start: {

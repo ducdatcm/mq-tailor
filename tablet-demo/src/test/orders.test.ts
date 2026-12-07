@@ -57,7 +57,7 @@ describe('an order of several products', () => {
 
   it('the trims are chosen once for the whole order', () => {
     expect(unitsFor({ suit: 3 }).filter((u) => u.garment === 'trims')).toHaveLength(1);
-    expect(stepsFor(unitsFor({ suit: 2 }))).toHaveLength(2 * (8 + 5) + 2);
+    expect(stepsFor(unitsFor({ suit: 2 }))).toHaveLength(2 * (8 + 6) + 2);
   });
 
   it('says what the order holds, product by product', () => {

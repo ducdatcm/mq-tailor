@@ -96,10 +96,10 @@ describe('A1–A2 products show only their own groups', () => {
     expect(screen.getByRole('navigation', { name: vi.configure.stepsLabel }).querySelectorAll('li')).toHaveLength(8);
   });
 
-  it('A2: standalone trousers have five groups and no jacket', async () => {
+  it('A2: standalone trousers have six groups and no jacket', async () => {
     const user = userEvent.setup();
     await begin(user, 'trousers');
-    expect(screen.getByRole('navigation', { name: vi.configure.stepsLabel }).querySelectorAll('li')).toHaveLength(5);
+    expect(screen.getByRole('navigation', { name: vi.configure.stepsLabel }).querySelectorAll('li')).toHaveLength(6);
     expect(option('pleats.flat')).toBeInTheDocument();
   });
 });

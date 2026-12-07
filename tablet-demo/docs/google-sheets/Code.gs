@@ -7,7 +7,7 @@
  *
  * The tab has two header rows. Row 1 holds coloured bands, row 2 the column names:
  *
- *   ĐƠN HÀNG (A–G) | ÁO (H–P) | GILE (Q) | QUẦN (R–V) | SƠ MI (W–AD) | NGUYÊN PHỤ LIỆU (AE–AF) | GHI NHẬN (AG–AH)
+ *   ĐƠN HÀNG (A–G) | ÁO (H–P) | GILE (Q) | QUẦN (R–W) | SƠ MI (X–AE) | NGUYÊN PHỤ LIỆU (AF–AG) | GHI NHẬN (AH–AI)
  *   Ngày, Order ID, ..., Số lượng, Ghi chú | Kiểu cài áo ... Túi ngực ... | ... | Túi ngực, Nắp túi, Vạt áo | Loại khuy, Khuyết Milan | Lần xác nhận, Mã gửi
  *
  * The order of the bands is this script's (DEFAULT_LAYOUT): a tab laid out by an older version has its
@@ -41,7 +41,7 @@ const TRIMS_BAND = 'NGUYÊN PHỤ LIỆU';
 const DEFAULT_LAYOUT = [
   { name: 'ÁO', columns: ['Kiểu cài áo', 'Kiểu ve', 'Dáng vai', 'Túi ngoài', 'Túi ngực', 'Xẻ sau', 'Tay áo', 'Kiểu khuy tay', 'Lót áo'] },
   { name: 'GILE', columns: ['Kiểu gile'] },
-  { name: 'QUẦN', columns: ['Xếp ly trước', 'Chi tiết cạp quần', 'Túi trước', 'Túi sau', 'Gấu quần'] },
+  { name: 'QUẦN', columns: ['Xếp ly trước', 'Chi tiết cạp quần', 'Túi trước', 'Túi sau', 'Gấu quần', 'Lót quần'] },
   { name: 'SƠ MI', columns: ['Chiều dài tay', 'Kiểu cổ áo', 'Cổ tay áo', 'Măng sét đúp', 'Nẹp áo', 'Túi ngực', 'Nắp túi', 'Vạt áo'] },
   { name: TRIMS_BAND, columns: ['Loại khuy', 'Khuyết Milan'] },
 ];

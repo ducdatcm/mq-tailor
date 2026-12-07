@@ -74,7 +74,7 @@ describe('trims: buttons and buttonholes', () => {
         else expect(OPTION_SKETCHES[o], o).toBeDefined();
       }
     }
-    expect(GROUP_LIST.filter((g) => g.noSketch).map((g) => g.id)).toEqual(['cuffMode', 'doubleCuff', 'placket', 'pocketFlap', 'buttonType', 'milanese']);
+    expect(GROUP_LIST.filter((g) => g.noSketch).map((g) => g.id)).toEqual(['cuffMode', 'doubleCuff', 'placket', 'pocketFlap', 'buttonType', 'milanese', 'trousersLining']);
   });
 
   it('warns about extra charges for horn and mother of pearl in both languages', () => {

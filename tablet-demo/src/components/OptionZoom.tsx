@@ -31,7 +31,7 @@ export function OptionZoom({ option, note, chosen, onClose }: { option: OptionId
           <Sketch option={option} title={copy.label} chosen={chosen} />
         </div>
       )}
-      <p>{copy.desc}</p>
+      {copy.desc ? <p>{copy.desc}</p> : null}
       {note ? <p className="fine-print">{note}</p> : null}
     </Modal>
   );

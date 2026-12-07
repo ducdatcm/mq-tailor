@@ -37,7 +37,7 @@ describe('catalog', () => {
     // the cuff-buttons choice is made on the cuffs screen, so it adds no step
     expect(stepsFor(unitsFor({ blazer: 1 }))).toHaveLength(groupsFor('jacket').length - 1 + groupsFor('trims').length);
     expect(stepsFor(unitsFor({ trousers: 1 }))).toHaveLength(groupsFor('trousers').length + groupsFor('trims').length);
-    expect(stepsFor(unitsFor({ suit: 1 }))).toHaveLength(8 + 5 + 2);
+    expect(stepsFor(unitsFor({ suit: 1 }))).toHaveLength(8 + 6 + 2);
   });
 });
 
@@ -119,7 +119,7 @@ describe('selection rules', () => {
 
 describe('session reducer', () => {
   it('manual start preselects nothing; preset start fills everything', () => {
-    expect(missingSteps(started('suit').units, started('suit').selections)).toHaveLength(16);
+    expect(missingSteps(started('suit').units, started('suit').selections)).toHaveLength(17);
     const preset = started('suit', 'filled');
     expect(missingSteps(preset.units, preset.selections)).toHaveLength(0);
   });

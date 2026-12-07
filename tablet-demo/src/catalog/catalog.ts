@@ -239,6 +239,13 @@ export const GROUPS = [
     options: ['hem.plain', 'hem.turnUp'],
     preset: 'hem.plain',
   },
+  {
+    id: 'trousersLining',
+    garment: 'trousers',
+    noSketch: true,
+    options: ['trousersLining.yes', 'trousersLining.no'],
+    preset: 'trousersLining.no',
+  },
 ] as const;
 
 export type GroupId = (typeof GROUPS)[number]['id'];

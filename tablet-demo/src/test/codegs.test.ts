@@ -179,10 +179,11 @@ describe('the Google Sheets script (Code.gs v5)', () => {
     // every column of every band is there from the first order, whatever was ordered
     const all = sheetLayout().reduce((n, s) => n + s.columns.length, 0);
     expect(names).toHaveLength(7 + all + 2);
-    // the shirt in W–AD, the trims in AE–AF
-    expect([letter(col('SƠ MI', 'Chiều dài tay')), letter(col('SƠ MI', 'Vạt áo'))]).toEqual(['W', 'AD']);
-    expect([letter(col('NGUYÊN PHỤ LIỆU', 'Loại khuy')), letter(col('NGUYÊN PHỤ LIỆU', 'Khuyết Milan'))]).toEqual(['AE', 'AF']);
-    expect([letter(col('GHI NHẬN', 'Lần xác nhận')), letter(col('GHI NHẬN', 'Mã gửi'))]).toEqual(['AG', 'AH']);
+    // the trousers in R–W, the shirt in X–AE, the trims in AF–AG
+    expect([letter(col('QUẦN', 'Xếp ly trước')), letter(col('QUẦN', 'Lót quần'))]).toEqual(['R', 'W']);
+    expect([letter(col('SƠ MI', 'Chiều dài tay')), letter(col('SƠ MI', 'Vạt áo'))]).toEqual(['X', 'AE']);
+    expect([letter(col('NGUYÊN PHỤ LIỆU', 'Loại khuy')), letter(col('NGUYÊN PHỤ LIỆU', 'Khuyết Milan'))]).toEqual(['AF', 'AG']);
+    expect([letter(col('GHI NHẬN', 'Lần xác nhận')), letter(col('GHI NHẬN', 'Mã gửi'))]).toEqual(['AH', 'AI']);
     expect(col('GILE', 'Kiểu gile')).toBeGreaterThan(col('ÁO', 'Lót áo'));
     expect(col('QUẦN', 'Xếp ly trước')).toBeGreaterThan(col('GILE', 'Kiểu gile'));
     expect(sheet.frozen).toBe(2);
@@ -221,7 +222,7 @@ describe('the Google Sheets script (Code.gs v5)', () => {
     expect(rows[1][col('NGUYÊN PHỤ LIỆU', 'Loại khuy')]).toBe('Khuy nhựa (tiêu chuẩn)');
     expect(rows[0][col('GHI NHẬN', 'Mã gửi')]).toBe('sub-9');
     // the trousers line (row 4) is tinted across the QUẦN band
-    expect(sheet.backgrounds[`4:${col('QUẦN', 'Xếp ly trước') + 1}:1:5`]).toBe('#f1f8f2');
+    expect(sheet.backgrounds[`4:${col('QUẦN', 'Xếp ly trước') + 1}:1:6`]).toBe('#f1f8f2');
   });
 
   it("the sale's note goes in \"Ghi chú\" on every line of the order; an order without one leaves it empty", () => {
@@ -257,8 +258,8 @@ describe('the Google Sheets script (Code.gs v5)', () => {
     expect(post(older)).toEqual({ ok: true, rows: 2 });
 
     expect((sheet.grid[0] as string[]).filter(Boolean)).toEqual(BANDS);
-    expect(letter(col('SƠ MI', 'Chiều dài tay'))).toBe('W');
-    expect(letter(col('NGUYÊN PHỤ LIỆU', 'Loại khuy'))).toBe('AE');
+    expect(letter(col('SƠ MI', 'Chiều dài tay'))).toBe('X');
+    expect(letter(col('NGUYÊN PHỤ LIỆU', 'Loại khuy'))).toBe('AF');
     // the first order's cells moved with their columns
     const [, , jacket, shirt, jacket2] = sheet.grid as string[][];
     expect(jacket[col('NGUYÊN PHỤ LIỆU', 'Loại khuy')]).toBe(jacketTrims);
@@ -285,7 +286,7 @@ describe('the Google Sheets script (Code.gs v5)', () => {
     later.rows[0].cells['QUẦN|Đỉa quần'] = 'Có đỉa';
     post(later);
     const [, , first, second] = orders().grid as string[][];
-    expect(col('QUẦN', 'Đỉa quần')).toBe(col('QUẦN', 'Gấu quần') + 1);
+    expect(col('QUẦN', 'Đỉa quần')).toBe(col('QUẦN', 'Lót quần') + 1);
     expect(first[col('GHI NHẬN', 'Mã gửi')]).toBe('first');
     expect(first[col('QUẦN', 'Gấu quần')]).toBe('Gấu thường');
     expect(first[col('QUẦN', 'Đỉa quần')]).toBe('');

@@ -28,8 +28,8 @@ describe('products and their pieces', () => {
   it('a three-piece suit with two trousers has two units of trousers with the same groups', () => {
     const units = unitsFor({ suit3Trousers: 1 });
     expect(units.map((u) => u.id)).toEqual(['jacket1', 'trousers1', 'trousers2', 'trims']);
-    expect(stepsFor(units)).toHaveLength(8 + 5 + 5 + 2);
-    expect(stepsFor(unitsFor({ suit3Waistcoat: 1 }))).toHaveLength(8 + 1 + 5 + 2);
+    expect(stepsFor(units)).toHaveLength(8 + 6 + 6 + 2);
+    expect(stepsFor(unitsFor({ suit3Waistcoat: 1 }))).toHaveLength(8 + 1 + 6 + 2);
     expect(stepsFor(unitsFor({ waistcoat: 1 }))).toHaveLength(1 + 2);
   });
 
@@ -112,6 +112,6 @@ describe('spreadsheet lines for the new products', () => {
   });
 
   it('groups come out in the same order for every piece', () => {
-    expect(groupsFor('trousers').map((g) => g.id)).toEqual(['pleats', 'waistband', 'frontPockets', 'backPockets', 'hem']);
+    expect(groupsFor('trousers').map((g) => g.id)).toEqual(['pleats', 'waistband', 'frontPockets', 'backPockets', 'hem', 'trousersLining']);
   });
 });
