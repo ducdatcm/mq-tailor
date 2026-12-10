@@ -141,3 +141,20 @@
 
   <button type="submit" class="btn">Save Settings</button>
 </form>
+
+<div class="panel" id="email" style="margin-top:2rem;">
+  <h2 style="margin-top:0;font-size:1rem;">Enquiry emails</h2>
+  <p class="field-hint" style="margin-top:0;">Every message from the Contact form is always saved in <a href="/admin/enquiries">Enquiries</a>. An email copy is only sent when the mail settings below are filled in on Hostinger (Environment variables), then the site is redeployed.</p>
+  <table class="admin-table" style="max-width:640px;">
+    <tr><td>Status</td><td><strong><%= email.configured ? 'Set up' : 'Not set up (SMTP_HOST is empty)' %></strong></td></tr>
+    <tr><td>Mail server (SMTP_HOST / SMTP_PORT)</td><td><%= email.host || '-' %><%= email.host ? ' : ' + email.port : '' %></td></tr>
+    <tr><td>Login (SMTP_USER)</td><td><%= email.user || '-' %></td></tr>
+    <tr><td>Password (SMTP_PASSWORD)</td><td><%= email.hasPassword ? 'set (hidden)' : 'missing' %></td></tr>
+    <tr><td>Sent from (SMTP_FROM)</td><td><%= email.from || '-' %><% if (email.from && /your-domain\.com/.test(email.from)) { %> <strong style="color:#a33;">still the example address, change it</strong><% } %></td></tr>
+    <tr><td>Sent to (ENQUIRY_NOTIFY_TO)</td><td><%= email.to || '-' %></td></tr>
+    <tr><td>Last attempt</td><td><% if (email.last) { %><span style="color:<%= email.last.ok ? '#2f6b2f' : '#a33' %>;"><%= email.last.ok ? 'OK' : 'Failed' %></span> - <%= email.last.detail %><% } else { %>none since the last restart<% } %></td></tr>
+  </table>
+  <form method="POST" action="/admin/settings/test-email" style="margin-top:1rem;">
+    <button type="submit" class="btn">Send test email</button>
+  </form>
+</div>

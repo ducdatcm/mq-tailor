@@ -83,6 +83,7 @@ router.post('/backups/download', verifyCsrf, backupController.download);
 
 router.get('/settings', settingsController.show);
 router.post('/settings', upload.single('logo'), settingsController.update);
+router.post('/settings/test-email', settingsController.testEmail);
 
 router.get('/content/:pageKey', contentController.show);
 router.post('/content/:pageKey/:sectionKey', contentController.updateSection);

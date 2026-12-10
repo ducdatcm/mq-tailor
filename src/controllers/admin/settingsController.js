@@ -1,6 +1,7 @@
 const db = require('../../config/db');
 const { processAndSaveImage } = require('../../config/upload');
 const { invalidateSettingsCache } = require('../../middleware/siteSettings');
+const { emailStatus, sendTestEmail } = require('../../utils/mailer');
 
 const DAY_KEYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const DAY_VI = {
@@ -13,7 +14,7 @@ async function show(req, res, next) {
     const settings = await db('site_settings').where({ id: 1 }).first();
     if (settings && typeof settings.hours === 'string') settings.hours = JSON.parse(settings.hours);
     const media = await db('media').orderBy('created_at', 'desc');
-    res.render('admin/settings/general', { title: 'Site Settings', settings, media, dayKeys: DAY_KEYS });
+    res.render('admin/settings/general', { title: 'Site Settings', settings, media, dayKeys: DAY_KEYS, email: emailStatus() });
   } catch (err) {
     next(err);
   }
@@ -88,4 +89,10 @@ async function update(req, res, next) {
   }
 }
 
-module.exports = { show, update };
+async function testEmail(req, res) {
+  const result = await sendTestEmail();
+  req.flash(result.sent ? 'success' : 'error', result.sent ? result.detail + '. Check that inbox (and its spam folder).' : 'Test email failed: ' + result.detail);
+  res.redirect('/admin/settings#email');
+}
+
+module.exports = { show, update, testEmail };
