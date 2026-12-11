@@ -1,5 +1,5 @@
 /**
- * Minh Quang tablet app -> Google Sheets (v5).
+ * Minh Quang tablet app -> Google Sheets (v6).
  *
  * Receives one order from the tablet app and adds it to this spreadsheet, one line per kind of piece
  * and design: "Áo", "Gile", "Quần" or "Sơ mi", with how many of it are made. Two pairs of trousers made
@@ -8,6 +8,10 @@
  * The tab has two header rows. Row 1 holds coloured bands, row 2 the column names:
  *
  *   ĐƠN HÀNG (A–G) | ÁO (H–P) | GILE (Q) | QUẦN (R–W) | SƠ MI (X–AE) | NGUYÊN PHỤ LIỆU (AF–AG) | GHI NHẬN (AH–AI)
+ *
+ * The columns after "Mã gửi" (AJ on) are the shop's own: the script never touches them, and it writes
+ * an order into the first row after the last one used in A to "Mã gửi", whatever those columns hold
+ * (formulas filled down the whole sheet do not push orders to the bottom).
  *   Ngày, Order ID, ..., Số lượng, Ghi chú | Kiểu cài áo ... Túi ngực ... | ... | Túi ngực, Nắp túi, Vạt áo | Loại khuy, Khuyết Milan | Lần xác nhận, Mã gửi
  *
  * The order of the bands is this script's (DEFAULT_LAYOUT): a tab laid out by an older version has its
@@ -69,7 +73,7 @@ const DATE_FORMAT = 'dd/MM/yyyy HH:mm';
  * looks for the version (v4 or later), so it can tell it from an older one.
  */
 function doGet() {
-  return ContentService.createTextOutput('OK v5 - Minh Quang order sheet is running.');
+  return ContentService.createTextOutput('OK v6 - Minh Quang order sheet is running.');
 }
 
 function doPost(e) {
@@ -99,7 +103,11 @@ function doPost(e) {
     const rows = lines.map(function (line) {
       return keys.map(function (key) { return valueFor(key, data, line); });
     });
-    const first = Math.max(sheet.getLastRow(), HEADER_ROWS) + 1;
+    // the first row after the last one with anything in the script's columns (A to "Mã gửi"): the
+    // shop's own columns after them (formulas filled down the whole sheet) do not count
+    const first = nextFreeRow(sheet, keys.length);
+    const needed = first + rows.length - 1;
+    if (needed > sheet.getMaxRows()) sheet.insertRowsAfter(sheet.getMaxRows(), needed - sheet.getMaxRows());
     const target = sheet.getRange(first, 1, rows.length, keys.length);
     // Plain text, so "0912..." keeps its zero, "0001" is not turned into 1, and nothing typed
     // by a customer can be read as a formula. The date and the quantity are set afterwards.
@@ -211,7 +219,11 @@ function wantedKeys(layout, lines) {
   return keys;
 }
 
-/** The tab's columns as keys: the band (row 1, merged across its columns) and the name (row 2). */
+/**
+ * The script's columns as keys: the band (row 1, merged across its columns) and the name (row 2), from
+ * column A to "Mã gửi". The columns after "Mã gửi" are the shop's own (measurements, cloth, prices,
+ * formulas): the script never reads, writes, moves or recolours them.
+ */
 function readKeys(sheet) {
   const width = sheet.getLastColumn();
   if (width < 1 || sheet.getLastRow() < HEADER_ROWS) return [];
@@ -222,8 +234,24 @@ function readKeys(sheet) {
     if (head[0][c] !== '') band = String(head[0][c]);
     keys.push(head[1][c] === '' ? '' : key(band, String(head[1][c])));
   }
+  const end = keys.indexOf(key(RECORD_BAND, ID_HEADER));
+  if (end !== -1) keys.length = end + 1;
   while (keys.length && keys[keys.length - 1] === '') keys.pop();
   return keys;
+}
+
+/**
+ * The row to write the next order in: the one after the last row that has anything in the script's
+ * first `width` columns. A row the shop started by hand counts as used, so it is never written over.
+ */
+function nextFreeRow(sheet, width) {
+  const last = sheet.getLastRow();
+  if (last <= HEADER_ROWS) return HEADER_ROWS + 1;
+  const values = sheet.getRange(HEADER_ROWS + 1, 1, last - HEADER_ROWS, width).getValues();
+  for (let r = values.length - 1; r >= 0; r--) {
+    if (values[r].some(function (v) { return v !== '' && v !== null; })) return HEADER_ROWS + r + 2;
+  }
+  return HEADER_ROWS + 1;
 }
 
 /**

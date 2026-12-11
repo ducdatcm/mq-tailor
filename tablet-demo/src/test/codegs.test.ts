@@ -27,8 +27,12 @@ class FakeSheet {
   getMaxColumns() {
     return Math.max(this.maxColumns, this.getLastColumn());
   }
+  maxRows = 1000;
   getMaxRows() {
-    return 1000;
+    return Math.max(this.maxRows, this.grid.length);
+  }
+  insertRowsAfter(after: number, count: number) {
+    this.maxRows = Math.max(this.maxRows, after + count);
   }
   insertColumnsAfter(after: number, count: number) {
     this.maxColumns = Math.max(this.maxColumns, after + count);
@@ -154,10 +158,10 @@ const BANDS = ['ĐƠN HÀNG', 'ÁO', 'GILE', 'QUẦN', 'SƠ MI', 'NGUYÊN PHỤ 
 /** A spreadsheet column letter (0 -> A, 30 -> AE). */
 const letter = (i: number): string => (i >= 26 ? letter(Math.floor(i / 26) - 1) : '') + String.fromCharCode(65 + (i % 26));
 
-describe('the Google Sheets script (Code.gs v5)', () => {
+describe('the Google Sheets script (Code.gs v6)', () => {
   it('says which version it is, and the setup page takes v4 and later', () => {
     const answer = loadScript().script.doGet().text;
-    expect(answer).toMatch(/^OK v5\b/);
+    expect(answer).toMatch(/^OK v6\b/);
     expect(isCurrentScript(answer)).toBe(true);
     expect(isCurrentScript('OK v4 - Minh Quang order sheet is running.')).toBe(true);
     expect(isCurrentScript('OK v3 - Minh Quang order sheet is running.')).toBe(false);
@@ -268,6 +272,48 @@ describe('the Google Sheets script (Code.gs v5)', () => {
     expect(shirt[col('NGUYÊN PHỤ LIỆU', 'Loại khuy')]).toBe('');
     expect(jacket2[col('NGUYÊN PHỤ LIỆU', 'Loại khuy')]).toBe(jacketTrims);
     expect(byBand('SƠ MI')[4].every((v) => v === '')).toBe(true); // the second jacket fills no shirt cell
+  });
+
+  it("leaves the shop's own columns after Mã gửi alone, and writes in the next row used in A–AI only", () => {
+    const { post, orders, col } = loadScript();
+    post(payloadFor('trousers', { submissionId: 'first', orderId: 'A-1' }));
+    const sheet = orders();
+    const width = (sheet.grid[1] as string[]).length; // A to Mã gửi
+    expect(letter(width - 1)).toBe('AI');
+    // the shop adds its own columns from AJ, with formulas filled down to row 60, and starts a row by hand
+    const own = ['Số đo', 'Đặt / MC', 'Giá trị đơn', 'Còn thiếu'];
+    (sheet.grid[1] as string[]).push(...own);
+    for (let r = 2; r < 60; r++) {
+      const row = (sheet.grid[r] ??= []) as unknown[];
+      while (row.length < width) row.push('');
+      row.push('', '', '#N/A', 0);
+    }
+    (sheet.grid[3] as unknown[])[col('ĐƠN HÀNG', 'Order ID')] = '4215'; // row 4: started by hand
+
+    expect(post(payloadFor({ blazer: 1, shirt: 1 }, { submissionId: 'second', orderId: 'A-2' }))).toEqual({ ok: true, rows: 2 });
+    // rows 5 and 6: right after the hand-started row 4, not after the formulas (row 60)
+    expect(sheet.grid[4][col('ĐƠN HÀNG', 'Order ID')]).toBe('A-2');
+    expect(sheet.grid[5][col('ĐƠN HÀNG', 'Sản phẩm')]).toBe('Sơ mi');
+    expect(sheet.grid[3][col('ĐƠN HÀNG', 'Order ID')]).toBe('4215');
+    expect(sheet.grid.length).toBe(60);
+    // the shop's columns: headers and formulas as they were
+    expect((sheet.grid[1] as string[]).slice(width)).toEqual(own);
+    expect((sheet.grid[0] as string[]).slice(width).every((v) => !v)).toBe(true);
+    expect((sheet.grid[4] as unknown[]).slice(width)).toEqual(['', '', '#N/A', 0]);
+    expect((sheet.grid[59] as unknown[]).slice(width)).toEqual(['', '', '#N/A', 0]);
+    // a third order goes on below, still in A–AI only
+    post(payloadFor('waistcoat', { submissionId: 'third', orderId: 'A-3' }));
+    expect(sheet.grid[6][col('ĐƠN HÀNG', 'Order ID')]).toBe('A-3');
+    expect((sheet.grid[6] as unknown[]).slice(width)).toEqual(['', '', '#N/A', 0]);
+  });
+
+  it('adds rows to the sheet only when it has none left', () => {
+    const { post, orders } = loadScript();
+    post(payloadFor('trousers', { submissionId: 'first' }));
+    const sheet = orders();
+    sheet.maxRows = 3;
+    expect(post(payloadFor({ blazer: 1, shirt: 1 }, { submissionId: 'second' }))).toEqual({ ok: true, rows: 2 });
+    expect(sheet.getMaxRows()).toBe(5);
   });
 
   it('an order delivered twice is stored once', () => {

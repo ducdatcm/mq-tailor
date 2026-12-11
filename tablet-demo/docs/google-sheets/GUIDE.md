@@ -78,12 +78,12 @@ Mã này ngăn người khác tình cờ gửi dữ liệu vào bảng tính n�
 
 ## Cập nhật mã khi ứng dụng có bản mới (đã làm bước 1–6 trước đây)
 
-Bản ứng dụng có **sơ mi và bảng mẫu chia dải Áo › Gile › Quần › Sơ mi › Nguyên phụ liệu** cần mã Apps Script mới (`Code.gs` v5). Nếu vẫn dùng mã v3, túi ngực áo vest và túi ngực sơ mi bị ghi chung một cột. Nếu dùng mã v4, dải Nguyên phụ liệu nằm trước dải Sơ mi. Làm như sau, chỉ mất vài phút và địa chỉ ứng dụng web không đổi:
+Bản ứng dụng có **sơ mi và bảng mẫu chia dải Áo › Gile › Quần › Sơ mi › Nguyên phụ liệu** cần mã Apps Script mới (`Code.gs` v6). Nếu vẫn dùng mã v3, túi ngực áo vest và túi ngực sơ mi bị ghi chung một cột. Nếu dùng mã v4, dải Nguyên phụ liệu nằm trước dải Sơ mi. Làm như sau, chỉ mất vài phút và địa chỉ ứng dụng web không đổi:
 
 1. Mở bảng tính → **Tiện ích mở rộng → Apps Script**.
 2. Xóa toàn bộ mã cũ trong tệp `Code.gs`, dán toàn bộ nội dung tệp `docs/google-sheets/Code.gs` mới. Bấm **Lưu**.
 3. **Triển khai → Quản lý triển khai → biểu tượng bút chì → Phiên bản: Phiên bản mới → Triển khai.**
-4. Trên mỗi tablet: trang **Cài đặt máy này** (chạm 5 lần vào logo) → **Kiểm tra kết nối**. Phải thấy chữ "OK v5". Nếu báo "Apps Script là bản cũ" thì bước 3 chưa xong.
+4. Trên mỗi tablet: trang **Cài đặt máy này** (chạm 5 lần vào logo) → **Kiểm tra kết nối**. Phải thấy chữ "OK v6". Nếu báo "Apps Script là bản cũ" thì bước 3 chưa xong.
 5. Không cần làm gì với trang cũ. Ở đơn đầu tiên sau khi cập nhật, mã tự đổi tên trang **Đơn hàng** kiểu cũ (một hàng tiêu đề) thành **Đơn hàng (mẫu cũ)**, giữ nguyên dữ liệu, rồi tạo trang **Đơn hàng** mới theo mẫu hai hàng tiêu đề. Đơn nào đã có trong trang cũ thì không bị ghi lại lần nữa. Nếu muốn chép các đơn cũ sang mẫu mới, phải chép tay. Nếu trang cũ chỉ có đơn thử thì có thể xóa. Trang **Đơn hàng** đã theo mẫu v4 (hai hàng tiêu đề, Nguyên phụ liệu trước Sơ mi) thì được giữ: ở đơn đầu tiên sau khi cập nhật, mã tự chuyển 2 cột Nguyên phụ liệu sang AF–AG và dời 8 cột Sơ mi sang X–AE, dữ liệu đã có chuyển theo cột.
 
 Làm bước 1–3 **trước** khi đưa bản ứng dụng mới lên tablet: mã mới vẫn nhận được đơn của bản ứng dụng cũ.
@@ -103,7 +103,7 @@ Làm bước 1–3 **trước** khi đưa bản ứng dụng mới lên tablet: 
 
 ## Ghi chú kỹ thuật
 
-- Cột được ghép theo **dải + tên tiêu đề**, nên bạn có thể thêm cột của riêng mình ở bên phải (ví dụ "Người nhận" ở hàng 2). Mã chỉ điền các cột nó biết và không di chuyển cột bạn thêm.
+- **Cột của tiệm (từ AJ trở đi):** mã chỉ ghi vào cột A đến "Mã gửi" (AI). Các cột bên phải "Mã gửi" là của tiệm (số đo, vải, giá, công thức...): mã không đọc, không ghi, không đổi màu, không di chuyển chúng. Đơn mới được ghi vào dòng ngay sau dòng cuối cùng có dữ liệu trong A–AI, nên công thức kéo sẵn xuống cả trang ở các cột của tiệm không đẩy đơn xuống cuối trang. Một dòng bạn tự gõ dở trong A–AI cũng được tính là đã dùng, nên không bị ghi đè. Mã chỉ thêm dòng mới khi trang đã hết dòng. Lưu ý: khi ứng dụng có thêm lựa chọn mới, mã chèn một cột mới vào trong A–AI, nên các cột của tiệm lùi sang phải một cột; Google Sheets tự cập nhật tham chiếu trong công thức.
 - Để lọc: chọn hàng 2 → **Dữ liệu → Tạo bộ lọc**, rồi lọc theo "Order ID" hoặc "Sản phẩm".
 - Mỗi lần xác nhận đơn có một mã gửi riêng (cột "Mã gửi"). Nếu một đơn đến hai lần (mạng chập chờn), bảng tính chỉ lưu một dòng.
 - Khi khách đổi thiết kế rồi xác nhận lại, các dòng mới được thêm với "Lần xác nhận" tăng lên. Các dòng cũ không bị sửa.
