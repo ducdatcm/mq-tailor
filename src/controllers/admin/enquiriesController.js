@@ -6,7 +6,18 @@ async function list(req, res, next) {
     const query = db('enquiries').orderBy('created_at', 'desc');
     if (status) query.where({ status });
     const enquiries = await query;
-    res.render('admin/enquiries/list', { title: 'Enquiries', enquiries, activeStatus: status });
+
+    // Enquiries per channel over the last 90 days, for the summary table.
+    const since = new Date(Date.now() - 90 * 24 * 3600 * 1000);
+    const bySource = await db('enquiries')
+      .where('created_at', '>=', since)
+      .select(db.raw("COALESCE(source, 'Not recorded (before tracking)') as source"))
+      .count({ total: '*' })
+      .sum({ contacted: db.raw("CASE WHEN status <> 'new' THEN 1 ELSE 0 END") })
+      .groupBy(db.raw("COALESCE(source, 'Not recorded (before tracking)')"))
+      .orderBy('total', 'desc');
+
+    res.render('admin/enquiries/list', { title: 'Enquiries', enquiries, activeStatus: status, bySource });
   } catch (err) {
     next(err);
   }

@@ -4,6 +4,7 @@ const { getMediaByIds, resolveMedia } = require('../../utils/media');
 const { sendEnquiryNotification } = require('../../utils/mailer');
 const { buildLocalBusinessJsonLd } = require('../../utils/jsonld');
 const { PRIVACY_POLICY_VERSION } = require('../../config/privacy');
+const { classifyLeadSource } = require('../../utils/leadSource');
 
 const TIME_SLOTS = ['any', 'morning', 'afternoon'];
 const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -97,6 +98,8 @@ async function submitEnquiry(req, res, next) {
       message: (message || '').trim().slice(0, 2000),
       preferred_date: preferred.value,
       preferred_time: preferred.value ? slot : null,
+      // Where the visit started (filled in by public/js/main.js); see utils/leadSource.js
+      ...classifyLeadSource({ utm: req.body.src_utm, ref: req.body.src_ref, landing: req.body.src_landing }),
       source_page: 'visit',
       locale: res.locals.lang,
       status: 'new',

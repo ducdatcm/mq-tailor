@@ -40,6 +40,7 @@ async function sendEnquiryNotification(enquiry) {
         `Phone: ${enquiry.phone || '-'}`,
         `Email: ${enquiry.email || '-'}`,
         `Preferred visit: ${enquiry.preferred_date ? `${enquiry.preferred_date} (${enquiry.preferred_time || 'any'})` : '-'}`,
+        `Came from: ${enquiry.source || 'unknown'}${enquiry.landing_page ? ` (first page: ${enquiry.landing_page})` : ''}`,
         `Language: ${enquiry.locale}`,
         `Page: ${enquiry.source_page}`,
         '',

@@ -1,5 +1,23 @@
 <h1>Enquiries</h1>
 
+<div class="panel" style="max-width:640px;">
+  <h2 style="margin-top:0;font-size:1rem;">Where enquiries came from (last 90 days)</h2>
+  <% if (bySource && bySource.length) { %>
+    <table class="admin-table">
+      <thead><tr><th>Channel</th><th>Enquiries</th><th>Followed up</th></tr></thead>
+      <tbody>
+        <% bySource.forEach(function (s) { %>
+          <tr><td><%= s.source %></td><td><%= s.total %></td><td><%= Number(s.contacted) || 0 %></td></tr>
+        <% }); %>
+      </tbody>
+    </table>
+    <p class="field-hint">"Followed up" counts enquiries whose status is no longer <em>new</em>. Keep statuses up to date to see which channels turn into real conversations.</p>
+  <% } else { %>
+    <p class="field-hint" style="margin:0;">No enquiries in the last 90 days yet.</p>
+  <% } %>
+</div>
+
+
 <div class="field-row" style="margin-bottom:1rem;">
   <a href="/admin/enquiries" class="pill <%= !activeStatus ? 'active' : '' %>">All</a>
   <% ['new', 'contacted', 'archived'].forEach(function (s) { %>
@@ -8,7 +26,7 @@
 </div>
 
 <table class="admin-table">
-  <thead><tr><th>Name</th><th>Contact</th><th>Preferred visit</th><th>Message</th><th>Page / Lang</th><th>When</th><th>Status</th></tr></thead>
+  <thead><tr><th>Name</th><th>Contact</th><th>Preferred visit</th><th>Message</th><th>Came from</th><th>Page / Lang</th><th>When</th><th>Status</th></tr></thead>
   <tbody>
     <% enquiries.forEach(function (e) { %>
       <tr>
@@ -16,6 +34,7 @@
         <td><%= e.phone || '' %><% if (e.phone && e.email) { %><br><% } %><%= e.email || '' %></td>
         <td style="white-space:nowrap;"><% if (e.preferred_date) { %><%= new Date(e.preferred_date).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) %><br><span style="color:var(--admin-muted);"><%= e.preferred_time || 'any' %></span><% } else { %>-<% } %></td>
         <td style="max-width:280px;"><%= e.message %></td>
+        <td><% if (e.source) { %><%= e.source %><% if (e.source_detail || e.landing_page) { %><br><span style="color:var(--admin-muted);font-size:0.8rem;"><%= [e.source_detail, e.landing_page ? 'first page: ' + e.landing_page : null].filter(Boolean).join(' · ') %></span><% } %><% } else { %>-<% } %></td>
         <td><%= e.source_page %> / <%= e.locale %></td>
         <td><%= new Date(e.created_at).toLocaleString() %></td>
         <td>

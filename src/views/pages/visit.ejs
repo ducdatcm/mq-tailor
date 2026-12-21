@@ -122,6 +122,9 @@
         <label for="message"><%= t('visit.form_message') %></label>
         <textarea id="message" name="message" maxlength="2000" placeholder="<%= t('visit.form_message_placeholder') %>"></textarea>
       </div>
+      <input type="hidden" name="src_utm" data-src-utm>
+      <input type="hidden" name="src_ref" data-src-ref>
+      <input type="hidden" name="src_landing" data-src-landing>
       <div class="hp-field" aria-hidden="true">
         <label for="website">Website</label>
         <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">

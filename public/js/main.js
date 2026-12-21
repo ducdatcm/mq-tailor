@@ -180,9 +180,35 @@
     track(el.getAttribute('data-track'), { link_url: el.href || '' });
   });
 
+  // --- Where the visit came from (saved with an enquiry, see utils/leadSource.js) ---
+  // Remembered once per visit, from its first page: the UTM tags on the
+  // landing link and the site that sent the visitor. Kept only in this tab's
+  // sessionStorage and sent only if the visitor submits the enquiry form.
+  var visitSource = null;
+  try {
+    visitSource = JSON.parse(sessionStorage.getItem('mq_visit_source') || 'null');
+    if (!visitSource) {
+      var refHost = '';
+      try { refHost = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) { refHost = ''; }
+      if (refHost === location.hostname) refHost = '';
+      visitSource = {
+        utm: location.search.slice(1).split('&').filter(function (p) { return p.indexOf('utm_') === 0; }).join('&'),
+        ref: refHost,
+        landing: location.pathname
+      };
+      sessionStorage.setItem('mq_visit_source', JSON.stringify(visitSource));
+    }
+  } catch (e) { visitSource = null; }
+
   var enquiryForm = document.querySelector('[data-enquiry-form]');
   if (enquiryForm) {
     enquiryForm.addEventListener('submit', function () {
+      if (visitSource) {
+        var set = function (sel, val) { var el = enquiryForm.querySelector(sel); if (el) el.value = val || ''; };
+        set('[data-src-utm]', visitSource.utm);
+        set('[data-src-ref]', visitSource.ref);
+        set('[data-src-landing]', visitSource.landing);
+      }
       track('enquiry_submit', {});
     });
   }
